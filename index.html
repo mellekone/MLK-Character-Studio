@@ -14,7 +14,8 @@
    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
    const contents=await new Response(stream).text();
    if(!contents.includes('MLK Character Studio · Labor 0.2.1'))throw Error('Programmdatei wurde nicht vollständig geladen.');
-   document.open();document.write(contents);document.close();
+   const patched=contents.replaceAll('0.2.1','0.2.2').replace('</body>','<script src="touchfix.js?v=022"><\/script></body>');
+   document.open();document.write(patched);document.close();
  }catch(err){
    document.getElementById('loading').innerHTML='<div class="dot">⚠</div><p>Die App konnte nicht geöffnet werden.</p><p style="font-size:13px;color:#c5b8d5"></p>';
    document.querySelector('#loading p:last-child').textContent=String(err?.message||err);
