@@ -72,7 +72,7 @@ input[type=file]{display:none}.checkline{display:flex;gap:10px;align-items:flex-
   <div class="btncol"><button class="btn primary" id="copy">⧉ Anweisung kopieren</button><a class="btn" style="text-align:center;display:grid;place-items:center" href="https://chatgpt.com/" target="_blank" rel="noopener">✦ ChatGPT öffnen</a></div>
  </section>
  <section class="card librarybox">
-  <div class="previewTop"><h2>Meine Charaktere</h2><button class="savedBtn" id="download">⬇ Sicherung</button></div>
+  <div class="previewTop"><h2>Meine Charaktere</h2><div style="display:flex;gap:6px"><button class="savedBtn" id="importbackup">⬆ Laden</button><button class="savedBtn" id="download">⬇ Sichern</button></div></div><input id="backupfile" type="file" accept=".json,application/json">
   <div id="librarylist" class="librarylist"></div>
   <div class="tiny" style="margin-top:10px">Die Profile werden nur in diesem Browser gespeichert. Für einen dauerhaften Umzug kannst du die Sicherung herunterladen.</div>
  </section>
@@ -198,7 +198,7 @@ var presets={
 };
 document.addEventListener("click",function(e){
  var tab=e.target.closest("[data-tab]");if(tab){active=tab.getAttribute("data-tab");render();return}
- var load=e.target.closest("[data-load]");if(load){var p=profiles[Number(load.getAttribute("data-load"))];if(p){state=Object.assign({},defaults,p.data);active="basis";persist();render();notify("Charakter geladen")};return}
+ var load=e.target.closest("[data-load]");if(load){var p=profiles[Number(load.getAttribute("data-load"))];if(p){state=Object.assign({},defaults,p.data);active="basis";el("clearphoto").click();persist();render();notify("Charakter geladen")};return}
  var del=e.target.closest("[data-delete]");if(del){if(confirm("Diesen gespeicherten Charakter löschen?")){profiles.splice(Number(del.getAttribute("data-delete")),1);saveProfiles();renderLibrary()}return}
 });
 el("fields").addEventListener("input",function(e){var key=e.target.getAttribute("data-field");if(!key)return;state[key]=e.target.value;persist();refresh()});
@@ -207,10 +207,10 @@ el("random").addEventListener("click",function(){
  Object.keys(presets).forEach(function(k){state[k]=rand(presets[k])});
  state.age=String(21+Math.floor(Math.random()*28));state.height=String(155+Math.floor(Math.random()*37));
  state.name="Neuer Charakter";state.distinct="";state.tattoos="";state.piercings="";state.extra="";
- persist();render();notify("Neue Kombination erstellt");
+ el("clearphoto").click();persist();render();notify("Neue Kombination erstellt");
 });
 el("reset").addEventListener("click",function(){
- if(confirm("Neuen Charakter beginnen? Nicht gespeicherte Eigenschaften werden zurückgesetzt.")){state=Object.assign({},defaults);persist();render();notify("Neuer Charakter")}
+ if(confirm("Neuen Charakter beginnen? Nicht gespeicherte Eigenschaften werden zurückgesetzt.")){state=Object.assign({},defaults);el("clearphoto").click();persist();render();notify("Neuer Charakter")}
 });
 el("save").addEventListener("click",function(){
  var name=state.name.trim();if(!name){active="basis";render();notify("Bitte zuerst einen Namen eintragen");return}
@@ -235,6 +235,22 @@ el("copy").addEventListener("click",async function(){
  try{await navigator.clipboard.writeText(t);notify("Anweisung kopiert ✓");return}catch(e){}
  }
  fallbackCopy(t);
+});
+el("importbackup").addEventListener("click",function(){el("backupfile").click()});
+el("backupfile").addEventListener("change",function(event){
+ var f=event.target.files&&event.target.files[0];event.target.value="";if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var backup=JSON.parse(String(reader.result||""));
+   if(backup.app!=="MLK Character Studio"||!Array.isArray(backup.saved))throw Error("Falsche Sicherungsdatei");
+   if(!confirm("Gespeicherte Figuren aus dieser Datei übernehmen?"))return;
+   var incoming=backup.saved.filter(function(p){return p&&p.data&&typeof p.data==="object"}).slice(0,60);
+   profiles=incoming.concat(profiles).slice(0,60);
+   saveProfiles();renderLibrary();notify(incoming.length+" Charaktere übernommen");
+  }catch(err){notify("Sicherung konnte nicht gelesen werden")}
+ };
+ reader.readAsText(f);
 });
 el("download").addEventListener("click",function(){
  var blob=new Blob([JSON.stringify({app:"MLK Character Studio",version:"0.3",saved:profiles,current:state},null,2)],{type:"application/json"});
