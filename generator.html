@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MLK Character Studio · Character Maker 0.3</title>
+<style>
+:root{color-scheme:dark;--bg:#141318;--panel:#1d1b23;--panel2:#26232f;--line:#393443;--txt:#f7f3fa;--muted:#ada3b8;--pink:#ff1493;--violet:#9b70ef;--yellow:#ffff33}
+*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;background:var(--bg);color:var(--txt);min-height:100dvh}button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#19171e;position:sticky;top:0;z-index:5}
+.brand{font-size:15px;letter-spacing:.02em;font-weight:800;display:flex;align-items:center;gap:9px}.brand i{font-style:normal;color:var(--pink);font-size:23px}
+.topright{display:flex;align-items:center;gap:8px}.pill{font-size:11px;color:#c4b0d7;background:#32263e;border:1px solid #554265;padding:5px 8px;border-radius:20px}.smalllink{font-size:12px;border:1px solid var(--line);padding:8px 10px;border-radius:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);max-width:1260px;margin:auto;gap:16px;padding:18px 16px 70px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+.heading{padding:18px 18px 12px}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.13em;font-weight:800;text-transform:uppercase}.heading h1{font-size:23px;letter-spacing:-.03em;margin:7px 0}.sub{color:var(--muted);font-size:13px;line-height:1.55}.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:#27232f;padding:9px 12px;border-radius:10px;white-space:nowrap;font-size:12px;color:#d4cbdd;min-height:40px}.tab.active{border-color:var(--pink);background:#46243a;color:white}
+.fields{padding:7px 18px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.field.span{grid-column:1/-1}
+.field label{display:block;color:#cfc7d6;font-size:12px;font-weight:600;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid #534a5e;border-radius:10px;color:var(--txt);background:#2b2733;padding:11px;min-height:43px;outline:none}
+.field textarea{resize:vertical;min-height:92px;font-size:13px;line-height:1.5}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.tiny{font-size:11px;color:var(--muted);line-height:1.5}.actionbar{display:flex;gap:8px;flex-wrap:wrap;padding:6px 18px 18px}.btn{border:1px solid #514657;border-radius:10px;padding:11px 14px;color:var(--txt);background:#342c3e;font-weight:650;font-size:13px;min-height:43px}.btn.primary{border-color:var(--pink);background:var(--pink);color:#160e16}.btn.gold{border-color:#827b2e;background:#403f23;color:#fafaac}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.55}
+.preview{padding:15px;position:sticky;top:74px;align-self:start}.previewTop{display:flex;gap:9px;justify-content:space-between;align-items:center;margin-bottom:12px}.previewTop strong{font-size:14px}.previewShell{position:relative;overflow:hidden;border:1px solid #51465b;border-radius:12px;aspect-ratio:3/3.3;min-height:200px;background:linear-gradient(140deg,#38223b,#1d1d2b 60%,#222c35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:12px}
+.previewShell img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;background:#111;display:none}
+.orb{border:2px solid #8a659f;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;box-shadow:0 0 0 12px #9b70ef10,0 0 0 35px #9b70ef07;font-size:53px;color:#dbb5f7}
+.placeholderTitle{font-size:14px;font-weight:700;max-width:260px}.badge{display:inline-block;background:#282331;border-radius:30px;padding:5px 9px;color:#c7bad2;font-size:11px}.facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.facts span{border:1px solid var(--line);color:#d6c9df;border-radius:6px;padding:6px 8px;font-size:11px}
+.hr{height:1px;background:var(--line);margin:14px 0}.btncol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.btncol .btn{width:100%}
+.promptbox{padding:16px;margin-top:14px}.promptbox h2,.librarybox h2{font-size:15px;margin:0 0 9px}.promptbox textarea{width:100%;min-height:170px;font-size:12px;line-height:1.5;border:1px solid var(--line);background:#15141a;color:#ddd5e4;border-radius:8px;padding:11px;resize:vertical}
+.librarybox{padding:16px;margin-top:14px}.librarylist{display:grid;gap:8px}.saved{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#282530;padding:10px;border-radius:10px;border:1px solid #423947}
+.savedTitle{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.savedSmall{font-size:11px;color:var(--muted);margin-top:4px}.savedBtn{background:#393040;border:1px solid #584864;color:#fff;border-radius:7px;padding:8px 10px;font-size:12px}
+.step{font-size:12px;line-height:1.55;color:#cfc6d7;background:#2c2933;border-radius:10px;padding:12px;margin:9px 0 0}.note{font-size:12px;color:#cbc0d4;line-height:1.6;border-left:3px solid var(--violet);padding-left:10px}
+input[type=file]{display:none}.checkline{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.5;color:#d8d1df;margin:12px 0}.checkline input{accent-color:var(--pink);width:18px;height:18px;flex:none;margin:0}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#e8c9f1;color:#251a27;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 6px 25px #0006;z-index:20;display:none;max-width:90vw}
+@media(max-width:720px){.top{padding:10px 12px}.brand{font-size:13px}.pill{display:none}.layout{grid-template-columns:1fr;padding:10px 10px 65px;gap:10px}.preview{position:static;order:-1;padding:12px}.previewShell{aspect-ratio:unset;min-height:160px;max-height:240px;padding:16px}.orb{width:64px;height:64px;font-size:30px;box-shadow:0 0 0 10px #9b70ef10}.previewShell img{object-fit:contain}.heading{padding:16px 14px 8px}.heading h1{font-size:21px}.fields{padding:7px 12px 10px;gap:9px}.field label{font-size:12px}.field input,.field select{font-size:16px}.field textarea{font-size:16px}.actionbar{padding:8px 12px 14px}.btn{font-size:12px}.previewTop{margin-bottom:8px}.facts{margin-top:9px}.sub{font-size:12px}.promptbox,.librarybox{padding:12px;margin-top:10px}.smalllink{padding:7px 8px}}
+@media(max-width:380px){.fields{grid-template-columns:1fr}.brand{font-size:12px}.tab{padding:9px}}
+</style></head>
+<body>
+<header class="top">
+  <div class="brand"><i>✦</i><span>MLK Character Studio</span></div>
+  <div class="topright"><span class="pill">CHARACTER MAKER · 0.3</span><a class="smalllink" href="editor.html" title="Zum bisherigen Maskeneditor">✎ Editor</a></div>
+</header>
+<main class="layout">
+<section class="card">
+  <div class="heading"><div class="eyebrow">01 · Character Creator</div><h1>Deinen Charakter gestalten</h1><div class="sub">Eigenschaften auswählen, Figur speichern und daraus ein realistisches KI-Bild erstellen lassen. Kein Zeichnen von Schutzmasken nötig.</div></div>
+  <nav class="tabs" aria-label="Eigenschaften" id="tabs"></nav>
+  <div class="fields" id="fields"></div>
+  <div class="actionbar">
+    <button class="btn primary" id="save">♡ Charakter speichern</button>
+    <button class="btn" id="random">⤨ Zufall</button>
+    <button class="btn" id="reset">↺ Neu anfangen</button>
+  </div>
+</section>
+<aside>
+ <section class="card preview">
+  <div class="previewTop"><strong id="previewName">Mein Charakter</strong><span class="badge">Fotorealismus</span></div>
+  <div class="previewShell" id="previewShell">
+    <div class="orb">✧</div><div class="placeholderTitle">Dein Charakterbild erscheint hier</div><div class="tiny">Bis zur KI-Anbindung kannst du ein erzeugtes Bild als Referenz laden.</div>
+    <img id="photo" alt="Importiertes Charakterbild">
+  </div>
+  <div class="facts" id="facts"></div>
+  <input type="file" id="photoInput" accept="image/*">
+  <div class="btncol"><button class="btn" id="loadphoto">▣ Bild importieren</button><button class="btn" id="clearphoto">× Bild entfernen</button></div>
+  <label class="checkline"><input type="checkbox" id="reference"> <span>Dieses Bild als Identitätsreferenz verwenden. Beim Generieren in ChatGPT muss es dort zusätzlich angehängt werden.</span></label>
+  <div class="note">Deine Bilder bleiben in dieser Laborversion auf deinem Gerät. Die App verschickt keine Fotos. Gespeicherte Figuren enthalten nur die Einstellungen, nicht das Foto.</div>
+ </section>
+ <section class="card promptbox" id="promptsection">
+  <div class="eyebrow">02 · KI-Bilderzeugung</div><h2 style="margin-top:7px">Aus deiner Figur wird ein Bild</h2>
+  <div class="sub">Die Cloud-KI ist noch nicht direkt eingebunden. Du kannst aber jetzt schon echte Charakterbilder über ChatGPT erzeugen.</div>
+  <div class="step"><b>1.</b> Unten „Anweisung kopieren“ tippen.<br><b>2.</b> ChatGPT öffnen und die Anweisung einfügen.<br><b>3.</b> Das erzeugte Bild hier wieder importieren. Bei einer Referenz zusätzlich das Originalbild anhängen.</div>
+  <textarea id="prompt" readonly aria-label="Anweisung für KI-Bild"></textarea>
+  <div class="btncol"><button class="btn primary" id="copy">⧉ Anweisung kopieren</button><a class="btn" style="text-align:center;display:grid;place-items:center" href="https://chatgpt.com/" target="_blank" rel="noopener">✦ ChatGPT öffnen</a></div>
+ </section>
+ <section class="card librarybox">
+  <div class="previewTop"><h2>Meine Charaktere</h2><button class="savedBtn" id="download">⬇ Sicherung</button></div>
+  <div id="librarylist" class="librarylist"></div>
+  <div class="tiny" style="margin-top:10px">Die Profile werden nur in diesem Browser gespeichert. Für einen dauerhaften Umzug kannst du die Sicherung herunterladen.</div>
+ </section>
+</aside>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var storageKey="mlk_character_maker_v03",savedKey="mlk_character_saved_v03";
+var definitions=[
+ {id:"basis",title:"Person",fields:[
+ ["name","Name","text",null,"z. B. Mila"],
+ ["presentation","Erscheinungsbild","select",["weiblich","männlich","androgyn"]],
+ ["age","Alter (nur Erwachsene)","number",null,"18–75"],
+ ["skin","Hautton","select",["sehr hell","hell","mittel","oliv","braun","dunkel"]],
+ ["face","Gesichtsform","select",["oval","herzförmig","rund","kantig","langgezogen","schmal"]],
+ ["distinct","Besonderes Merkmal","text",null,"z. B. Grübchen, markante Nase"]
+ ]},
+ {id:"haare",title:"Haare & Augen",fields:[
+ ["eyes","Augenfarbe","select",["braun","haselnussbraun","grün","blau","grau","bernsteinfarben"]],
+ ["haircolor","Haarfarbe","select",["dunkelbraun","schwarz","hellbraun","blond","rot","kupferrot","silbergrau","violett"]],
+ ["hairlength","Haarlänge","select",["kurz","kinnlang","schulterlang","lang","sehr lang"]],
+ ["hairstyle","Frisur","select",["offen, natürlich","messy Bun","Pferdeschwanz","wellig","lockig","glatt","Bob","Undercut","geflochten"]],
+ ["brows","Augenbrauen","select",["natürlich","kräftig","fein","gerade","geschwungen"]],
+ ["freckles","Sommersprossen","select",["keine","wenige","deutlich sichtbar"]],
+ ["moles","Leberflecke","select",["keine","wenige kleine","mehrere"]]
+ ]},
+ {id:"koerper",title:"Körper",fields:[
+ ["height","Körpergröße in cm","number",null,"z. B. 170"],
+ ["build","Statur","select",["schlank","zierlich","athletisch","durchschnittlich","kurvig","kräftig"]],
+ ["shoulders","Schultern","select",["schmal","normal","breit"]],
+ ["posture","Körperhaltung","select",["entspannt","aufrecht","dynamisch","lässig"]],
+ ["bodydetails","Weitere Körpermerkmale","textarea",null,"Besondere Proportionen oder Körpermerkmale"]
+ ]},
+ {id:"stil",title:"Stil",fields:[
+ ["outfit","Kleidung","text",null,"z. B. schwarzes Top und Jeans"],
+ ["aesthetic","Stilrichtung","select",["natürlich","Streetwear","Punk","Gothic","sportlich","elegant","Casual","Futuristisch"]],
+ ["tattoos","Tattoos","textarea",null,"Motiv, Farben und exakt welche Körperseite"],
+ ["piercings","Piercings & Schmuck","text",null,"z. B. kleines silbernes Septum"],
+ ["makeup","Make-up","select",["natürlich / kaum","dezent","ausdrucksstark","kein"]],
+ ["extra","Weitere Details","textarea",null,"Was muss unbedingt zu sehen sein?"]
+ ]},
+ {id:"foto",title:"Aufnahme",fields:[
+ ["framing","Bildausschnitt","select",["Porträt (Kopf und Schultern)","Halbkörper","Ganzkörper"]],
+ ["view","Perspektive","select",["von vorn","Dreiviertelansicht","Seitenprofil","von hinten, Blick über Schulter"]],
+ ["expression","Gesichtsausdruck","select",["natürlich und freundlich","leichtes Lächeln","ernst","selbstbewusst","frech","neugierig"]],
+ ["pose","Pose","text",null,"z. B. entspannt stehend"],
+ ["scene","Hintergrund","text",null,"z. B. schlichtes Fotostudio"],
+ ["lighting","Licht","select",["weiches Tageslicht","professionelles Studiolicht","warmes Abendlicht","diffuses Fensterlicht","sanftes Neonlicht"]]
+ ]}
+];
+var defaults={name:"Neuer Charakter",presentation:"weiblich",age:"27",skin:"hell",face:"oval",distinct:"",eyes:"grün",haircolor:"dunkelbraun",hairlength:"schulterlang",hairstyle:"offen, natürlich",brows:"natürlich",freckles:"wenige",moles:"keine",height:"168",build:"schlank",shoulders:"normal",posture:"entspannt",bodydetails:"",outfit:"schwarzes T-Shirt und Jeans",aesthetic:"Casual",tattoos:"",piercings:"",makeup:"natürlich / kaum",extra:"",framing:"Porträt (Kopf und Schultern)",view:"von vorn",expression:"natürlich und freundlich",pose:"entspannt stehend",scene:"helles neutrales Fotostudio",lighting:"weiches Tageslicht"};
+var state=Object.assign({},defaults);try{var prev=JSON.parse(localStorage.getItem(storageKey));if(prev&&typeof prev==="object")state=Object.assign(state,prev);}catch(e){}
+var active="basis",refImgUrl=null,profiles=[];
+try{profiles=JSON.parse(localStorage.getItem(savedKey)||"[]");if(!Array.isArray(profiles))profiles=[];}catch(e){profiles=[];}
+function el(id){return document.getElementById(id)}
+function safe(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function notify(txt){var e=el("toast");e.textContent=txt;e.style.display="block";clearTimeout(window._mlkToast);window._mlkToast=setTimeout(function(){e.style.display="none"},2800)}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){notify("Browser-Speicher derzeit nicht verfügbar")}}
+function saveProfiles(){try{localStorage.setItem(savedKey,JSON.stringify(profiles));return true;}catch(e){notify("Speichern im Browser nicht möglich");return false}}
+function renderTabs(){
+ el("tabs").innerHTML=definitions.map(function(d){return '<button class="tab'+(d.id===active?' active':'')+'" data-tab="'+d.id+'">'+safe(d.title)+'</button>'}).join("");
+}
+function renderFields(){
+ var section=definitions.find(function(d){return d.id===active});
+ el("fields").innerHTML=section.fields.map(function(f){
+ var key=f[0],lbl=f[1],type=f[2],value=state[key]||"",opts=f[3],ph=f[4]||"";
+ var wide=type==="textarea"||key==="name"||key==="tattoos"||key==="extra";
+ var item='';
+ if(type==="select")item='<select id="f-'+key+'" data-field="'+key+'">'+opts.map(function(s){return '<option value="'+safe(s)+'"'+(s===value?' selected':'')+'>'+safe(s)+'</option>'}).join("")+'</select>';
+ else if(type==="textarea")item='<textarea id="f-'+key+'" data-field="'+key+'" placeholder="'+safe(ph)+'">'+safe(value)+'</textarea>';
+ else item='<input type="'+type+'" id="f-'+key+'" data-field="'+key+'" value="'+safe(value)+'" placeholder="'+safe(ph)+'"'+(key==="age"?' min="18" max="75"':key==="height"?' min="130" max="230"':'')+'>';
+ return '<div class="field'+(wide?' span':'')+'"><label for="f-'+key+'">'+safe(lbl)+'</label>'+item+'</div>';
+ }).join("");
+}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function promptText(){
+ var s=state;
+ var age=Math.min(75,Math.max(18,parseInt(s.age,10)||27));
+ var ht=Math.min(230,Math.max(130,parseInt(s.height,10)||168));
+ var name=s.name.trim()||"Neuer Charakter";
+ var lines=[
+ "Erzeuge bitte EIN neues, fotorealistisches Bild eines fiktiven ERWACHSENEN Charakters namens "+name+". Verwende fotografische Qualität, glaubwürdige Anatomie, echte Hauttextur und natürliche Proportionen. Keine 3D- oder Comic-Darstellung.",
+ "Identität und Gesicht: "+age+" Jahre alt; "+s.presentation+"; Hautton "+s.skin+"; Gesichtsform "+s.face+"; Augen "+s.eyes+"; Augenbrauen "+s.brows+". "+(s.distinct?"Wiedererkennungsmerkmal: "+s.distinct+".":""),
+ "Haare: "+s.haircolor+", "+s.hairlength+", Frisur "+s.hairstyle+". Sommersprossen: "+s.freckles+". Leberflecke: "+s.moles+".",
+ "Körper: ca. "+ht+" cm groß, "+s.build+"; Schultern "+s.shoulders+"; Haltung "+s.posture+". "+(s.bodydetails?"Weitere Merkmale: "+s.bodydetails+".":""),
+ "Stil: "+s.aesthetic+"; Kleidung: "+s.outfit+". Make-up: "+s.makeup+". "+(s.piercings?"Piercings und Schmuck: "+s.piercings+".":"")+(s.tattoos?" Tattoos exakt nach Beschreibung: "+s.tattoos+".":"")+(s.extra?" Weitere verbindliche Details: "+s.extra+".":""),
+ "Foto: "+s.framing+", "+s.view+", Gesichtsausdruck "+s.expression+", Pose "+s.pose+". Hintergrund: "+s.scene+"; "+s.lighting+". Hochwertige Fotografie, scharfe Details, realistische Perspektive, ohne Text oder Wasserzeichen.",
+ "Achte besonders auf korrekte Körperanatomie, Hände, Augen, Schmuck und gegebenenfalls Tattoos. Ändere keine genannten unverwechselbaren Merkmale."
+ ];
+ if(el("reference").checked&&refImgUrl)lines.unshift("WICHTIG: Das zusätzlich angehängte Foto ist die Identitätsreferenz. Bewahre Gesichtszüge und charakteristische Merkmale möglichst genau. Übernimm unveränderte Tattoo-Motive und Piercings, sofern nicht ausdrücklich anders beschrieben. Die KI kann das nicht perfekt garantieren.");
+ return lines.join("\n\n");
+}
+function refresh(){
+ el("previewName").textContent=state.name.trim()||"Neuer Charakter";
+ var chips=[cap(state.presentation),String(Math.max(18,parseInt(state.age,10)||27))+" Jahre",cap(state.build),state.haircolor];
+ el("facts").innerHTML=chips.map(function(x){return "<span>"+safe(x)+"</span>"}).join("");
+ el("prompt").value=promptText();
+}
+function render(){renderTabs();renderFields();refresh()}
+function renderLibrary(){
+ var node=el("librarylist");
+ if(!profiles.length){node.innerHTML='<div class="tiny">Noch kein Charakter gespeichert. Leg deinen ersten an! 💜</div>';return}
+ node.innerHTML=profiles.map(function(p,i){return '<div class="saved"><div style="min-width:0"><div class="savedTitle">'+safe(p.data.name||"Ohne Namen")+'</div><div class="savedSmall">'+safe(p.date||"")+' · '+safe(p.data.presentation||"")+'</div></div><div style="display:flex;gap:6px"><button class="savedBtn" data-load="'+i+'">Laden</button><button class="savedBtn" data-delete="'+i+'" aria-label="Löschen">×</button></div></div>'}).join("");
+}
+function setReferenceFile(file){
+ if(!file||!file.type.startsWith("image/")){notify("Bitte eine Bilddatei auswählen");return}
+ if(refImgUrl)URL.revokeObjectURL(refImgUrl);
+ refImgUrl=URL.createObjectURL(file);
+ el("photo").src=refImgUrl;el("photo").style.display="block";el("reference").checked=true;refresh();notify("Referenzbild geladen");
+}
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+var presets={
+ presentation:["weiblich","männlich","androgyn"],skin:["sehr hell","hell","mittel","oliv","braun","dunkel"],
+ face:["oval","herzförmig","rund","kantig","langgezogen","schmal"],
+ haircolor:["schwarz","blond","kupferrot","dunkelbraun","silbergrau","hellbraun"],
+ eyes:["braun","grün","grau","haselnussbraun","blau","bernsteinfarben"],
+ hairlength:["kurz","schulterlang","lang","kinnlang"],hairstyle:["glatt","wellig","lockig","messy Bun","Pferdeschwanz","offen, natürlich"],
+ build:["schlank","athletisch","durchschnittlich","kurvig","kräftig"],aesthetic:["Streetwear","Punk","Gothic","sportlich","elegant","Casual"],
+ outfit:["schlichtes T-Shirt und Jeans","Jacke und Hose in gedeckten Farben","modernes Streetwear-Outfit","Sportkleidung","lässiger Pullover mit Jeans"],
+ lighting:["weiches Tageslicht","professionelles Studiolicht","warmes Abendlicht"]
+};
+document.addEventListener("click",function(e){
+ var tab=e.target.closest("[data-tab]");if(tab){active=tab.getAttribute("data-tab");render();return}
+ var load=e.target.closest("[data-load]");if(load){var p=profiles[Number(load.getAttribute("data-load"))];if(p){state=Object.assign({},defaults,p.data);active="basis";persist();render();notify("Charakter geladen")};return}
+ var del=e.target.closest("[data-delete]");if(del){if(confirm("Diesen gespeicherten Charakter löschen?")){profiles.splice(Number(del.getAttribute("data-delete")),1);saveProfiles();renderLibrary()}return}
+});
+el("fields").addEventListener("input",function(e){var key=e.target.getAttribute("data-field");if(!key)return;state[key]=e.target.value;persist();refresh()});
+el("fields").addEventListener("change",function(e){var key=e.target.getAttribute("data-field");if(key){state[key]=e.target.value;persist();refresh()}});
+el("random").addEventListener("click",function(){
+ Object.keys(presets).forEach(function(k){state[k]=rand(presets[k])});
+ state.age=String(21+Math.floor(Math.random()*28));state.height=String(155+Math.floor(Math.random()*37));
+ state.name="Neuer Charakter";state.distinct="";state.tattoos="";state.piercings="";state.extra="";
+ persist();render();notify("Neue Kombination erstellt");
+});
+el("reset").addEventListener("click",function(){
+ if(confirm("Neuen Charakter beginnen? Nicht gespeicherte Eigenschaften werden zurückgesetzt.")){state=Object.assign({},defaults);persist();render();notify("Neuer Charakter")}
+});
+el("save").addEventListener("click",function(){
+ var name=state.name.trim();if(!name){active="basis";render();notify("Bitte zuerst einen Namen eintragen");return}
+ var dt=new Date();
+ profiles.unshift({id:dt.getTime(),date:dt.toLocaleDateString("de-DE"),data:Object.assign({},state)});
+ profiles=profiles.slice(0,60);if(saveProfiles()){renderLibrary();notify(name+" gespeichert")}
+});
+el("loadphoto").addEventListener("click",function(){el("photoInput").click()});
+el("photoInput").addEventListener("change",function(e){setReferenceFile(e.target.files&&e.target.files[0]);e.target.value=""});
+el("clearphoto").addEventListener("click",function(){
+ if(refImgUrl)URL.revokeObjectURL(refImgUrl);refImgUrl=null;el("photo").removeAttribute("src");el("photo").style.display="none";el("reference").checked=false;refresh()
+});
+el("reference").addEventListener("change",function(){if(this.checked&&!refImgUrl){this.checked=false;notify("Zuerst Referenzbild importieren")}refresh()});
+function fallbackCopy(t){
+ var box=el("prompt");box.focus();box.select();box.setSelectionRange(0,box.value.length);
+ try{if(document.execCommand("copy")){notify("Anweisung kopiert");return}}catch(e){}
+ notify("Text markieren und kopieren")
+}
+el("copy").addEventListener("click",async function(){
+ var t=promptText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+ try{await navigator.clipboard.writeText(t);notify("Anweisung kopiert ✓");return}catch(e){}
+ }
+ fallbackCopy(t);
+});
+el("download").addEventListener("click",function(){
+ var blob=new Blob([JSON.stringify({app:"MLK Character Studio",version:"0.3",saved:profiles,current:state},null,2)],{type:"application/json"});
+ var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="MLK_Charactere_Sicherung.json";document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(link.href)},2000);notify("Sicherung vorbereitet")
+});
+render();renderLibrary();
+})();
+</script>
+</body></html>
