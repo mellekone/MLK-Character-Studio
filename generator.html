@@ -46,7 +46,7 @@ input[type=file]{display:none}.checkline{display:flex;gap:10px;align-items:flex-
   <nav class="tabs" aria-label="Eigenschaften" id="tabs"></nav>
   <div class="fields" id="fields"></div>
   <div class="actionbar">
-    <button class="btn primary" id="save">♡ Charakter speichern</button>
+    <button class="btn primary" id="create">✦ KI-Bild vorbereiten</button><button class="btn" id="save">♡ Speichern</button>
     <button class="btn" id="random">⤨ Zufall</button>
     <button class="btn" id="reset">↺ Neu anfangen</button>
   </div>
@@ -211,6 +211,12 @@ el("random").addEventListener("click",function(){
 });
 el("reset").addEventListener("click",function(){
  if(confirm("Neuen Charakter beginnen? Nicht gespeicherte Eigenschaften werden zurückgesetzt.")){state=Object.assign({},defaults);el("clearphoto").click();persist();render();notify("Neuer Charakter")}
+});
+el("create").addEventListener("click",function(){
+ el("promptsection").scrollIntoView({behavior:"smooth",block:"start"});
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(promptText()).then(function(){notify("Anweisung kopiert. Jetzt ChatGPT öffnen.")}).catch(function(){notify("Unten Anweisung kopieren und ChatGPT öffnen.")});
+ }else{notify("Unten Anweisung kopieren und ChatGPT öffnen.")}
 });
 el("save").addEventListener("click",function(){
  var name=state.name.trim();if(!name){active="basis";render();notify("Bitte zuerst einen Namen eintragen");return}
